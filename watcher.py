@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -24,7 +25,7 @@ HERE = Path(__file__).parent
 CONFIG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 STATE_FILE = HERE / "state.json"
 TZ = ZoneInfo("Europe/Sofia")
-TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip().strip('"')  # strip stray spaces/quotes from pasting
 
 
 # ---------- small helpers ----------
@@ -43,8 +44,15 @@ def telegram(method, params):
     """Call the Telegram Bot API (a normal web address) and return its JSON answer."""
     url = f"https://api.telegram.org/bot{TOKEN}/{method}"
     data = urllib.parse.urlencode(params).encode()
-    with urllib.request.urlopen(url, data=data, timeout=20) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(url, data=data, timeout=20) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")
+        hint = {401: "the token is wrong - copy it again from @BotFather",
+                400: "Telegram can't find the chat - send your bot a message first",
+                403: "the bot is blocked - open the bot in Telegram and press Start"}.get(e.code, "")
+        raise SystemExit(f"TELEGRAM ERROR {e.code}: {body}\n-> {hint}")
 
 
 def find_chat_id(state):
