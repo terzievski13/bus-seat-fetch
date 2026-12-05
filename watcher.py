@@ -60,7 +60,9 @@ def find_chat_id(state):
     chat_id = os.environ.get("TELEGRAM_CHAT_ID") or state.get("chat_id")
     if chat_id:
         return chat_id
+    me = telegram("getMe", {}).get("result", {})
     updates = telegram("getUpdates", {}).get("result", [])
+    print(f"Bot: @{me.get('username')} - messages waiting: {len(updates)}")
     for u in reversed(updates):
         msg = u.get("message") or u.get("my_chat_member") or {}
         if "chat" in msg:
