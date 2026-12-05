@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Юнион Ивкони - пътуване във вашата посока</title>
+	<meta name="description" content="Транспортно-туристическа компания “Юнион Ивкони” е най-големият автобусен превозвач в страната, лидер в автобусния транспорт в България и Европа. Член е на Националното сдружение на автобусните превозвачи в България (НСАПБ) и на IPRU. ">
+	<link href="https://fastly.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fastly.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.0.0-alpha14/css/tempusdominus-bootstrap-4.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.standalone.min.css" integrity="sha512-TQQ3J4WkE/rwojNFo6OJdyu6G8Xe9z8rMrlF9y7xpFbQfW5g8aSWcygCQ4vqRiJqFsDsE1T6MoAOMJkFXlrI9A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://union-ivkoni.com/core/leaflet/leaflet.css">
+    <link rel="stylesheet" href="https://union-ivkoni.com/css/style.1.0.2.css?v2">
+	
+	<script src="https://union-ivkoni.com/js/jquery-3.6.0.min.js"></script>
+	<script src="https://union-ivkoni.com/core/leaflet/leaflet.js"></script>
+</head>
+<body data-aos-easing="ease" data-aos-duration="400" data-aos-delay="0">
+    <header id="header">
+        <div class="container">
+            <div class="header-container">
+                <a href="https://union-ivkoni.com/bg/" class="logo">
+                    <img src="https://union-ivkoni.com/images/logo_white_simple.png" class="img-fluid" alt="">
+                </a>
+                <div class="main-navigation d-flex align-items-center justify-content-end">
+                    <!--<a href="https://union-ivkoni.com/bg/" class="main-navigation-tickets">
+                        Купи билет
+                    </a>-->
+					<a href="https://union-ivkoni.com/bg/about-us" class="main-navigation-link">За нас</a>
+                    <a href="https://union-ivkoni.com/bg/news" class="main-navigation-link">Новини</a>
+                    <a href="https://union-ivkoni.com/bg/map" class="main-navigation-link">Маршрути</a>
+                    <a href="https://union-ivkoni.com/bg/services" class="main-navigation-link">Услуги</a>
+                    <a href="https://union-ivkoni.com/bg/contacts" class="main-navigation-link">Контакти</a>
+					
+					<a href="https://uni-holidays.bg/" class="main-navigation-travel" target="_blank">
+                        <img src="https://union-ivkoni.com/images/uniholidays.svg" class="img-fluid" alt="UniHolidays">
+                    </a>
+					
+                    <a href="https://union-ivkoni.com/bg/ticket-management" class="main-navigation-tickets">
+                        Управление на билет
+                    </a>
+					
+                </div>
+                <div class="dropdown dropdown-language">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonLanguage" data-bs-toggle="dropdown" aria-expanded="false">
+                      BG
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonLanguage">
+                      <li><a class="dropdown-item" href="https://union-ivkoni.com/bg">BG</a></li>
+                      <li><a class="dropdown-item" href="https://union-ivkoni.com/en">EN</a></li>
+                    </ul>
+                </div>
+                <div class="burger-menu d-flex align-items-center justify-content-center">
+                    <i class="las la-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header><section id="hero">
+        <div class="hero-parallax">
+        </div>
+        <div class="hero-content d-flex align-items-end">
+            <div class="container">
+                <div class="row">
+					<form action="https://union-ivkoni.com/bg/routes" method="POST">
+                    <div class="col-xxl-12 col-lg-12">
+                        <h1 class="hero-title">
+                            Търсене на <br>
+                            <span class="light-green">автобусни билети</span>
+                        </h1>
+                        <div class="search-form-container">
+                            <div class="search-form-top">
+                                <div class="form-check form-check-inline form-group selected">
+                                    <label class="form-check-label" for="inlineRadio1"> 
+                                        <span class="radio-circle"></span>
+                                        <input class="form-check-input custom-radio custom-radio-type-ticket" type="radio" name="type" id="inlineRadio1" value="1" checked="">
+                                        <span class=" form-check-label-text" for="inlineRadio1">Еднопосочен</span>
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline form-group">
+                                    <label class="form-check-label" for="inlineRadio2"> 
+                                        <span class="radio-circle"></span>
+                                        <input class="form-check-input custom-radio custom-radio-type-ticket" type="radio" name="type" id="inlineRadio2" value="2">
+                                        <span class=" form-check-label-text">Двупосочен</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="search-form-bottom d-flex align-items-center">
+                                <div class="from-to d-flex align-items-center">
+                                    <div class="select-from-wrapper  select-wrapper-icon">
+                                        <span class="select-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-crosshairs"></i>
+                                        </span>
+                                        <select class="start-from form-control select2-hidden-accessible" name="from" id="from" required="" data-select2-id="select2-data-from" tabindex="-1" aria-hidden="true">
+											<option data-select2-id="select2-data-2-8y6q"></option>
+											<optgroup label="Австрия"><option value="254">Виена / Vienna (Австрия)</option><option value="283">Залцбург / Salzburg (Австрия)</option><option value="327">Линц / Linz (Австрия)</option></optgroup><optgroup label="Белгия"><option value="212">Антверпен / Antwerpen (Белгия)</option><option value="243">Брюксел / Brussels (Белгия)</option></optgroup><optgroup label="България"><option value="3">Айтос / Aytos (България)</option><option value="4">Албена / Albena (България)</option><option value="6">Антоново / Antonovo (България)</option><option value="7">Априлци / Apriltsi (България)</option><option value="9">Ахелой / Aheloy (България)</option><option value="10">Ахтопол / Ahtopol (България)</option><option value="12">Балчик / Balchik (България)</option><option value="13">Банско / Bansko (България)</option><option value="15">Благоевград / Blagoevgrad (България)</option><option value="19">Борима / Borima (България)</option><option value="20">Ботевград / Botevgrad (България)</option><option value="23">Бургас / Burgas (България)</option><option value="28">Вакарел / Vakarel (България)</option><option value="29">Варна / Varna (България)</option><option value="30">Велико Търново / Veliko Tarnovo (България)</option><option value="31">Велчево / Velchevo (България)</option><option value="748">Враня / Vranya (България)</option><option value="764">Враца / Vratsa (България)</option><option value="765">Вълчедръм / Valchedram (България)</option><option value="38">Габрово / Gabrovo (България)</option><option value="984">Генерал Тошево / General Toshevo (България)</option><option value="42">Гоце Делчев / Gotse Delchev (България)</option><option value="47">Делян / Delyan (България)</option><option value="991">Джебел / Dzhebel (България)</option><option value="48">Димитровград / Dimitrovgrad (България)</option><option value="49">Добринище / Dobrinishte (България)</option><option value="50">Добрич / Dobrich (България)</option><option value="52">Долна баня / Dolna banya (България)</option><option value="53">Долна Диканя / Dolna Dikanya (България)</option><option value="57">Драгомирово / Dragomirovo (България)</option><option value="58">Дрен / Dren (България)</option><option value="59">Дулово / Dulovo (България)</option><option value="60">Дупница / Dupnitsa (България)</option><option value="870">Елхово / Elhovo (България)</option><option value="988">Златни пясъци / Zlatni pyasatsi (България)</option><option value="66">Извор / Izvor (България)</option><option value="67">Исперих / Isperih (България)</option><option value="68">Ихтиман / Ihtiman (България)</option><option value="70">Каварна / Kavarna (България)</option><option value="71">Казанлък / Kazanlak (България)</option><option value="72">Калофер / Kalofer (България)</option><option value="73">Капатово / Kapatovo (България)</option><option value="74">Карлово / Karlovo (България)</option><option value="75">Карнобат / Karnobat (България)</option><option value="76">Катунци / Katuntsi (България)</option><option value="78">Китен / Kiten (България)</option><option value="81">Коняво / Konyavo (България)</option><option value="820">Костенец / Kostenets (България)</option><option value="907">Котел / Kotel (България)</option><option value="987">Кранево / Kranevo (България)</option><option value="82">Кресна / Kresna (България)</option><option value="83">Кромидово / Kromidovo (България)</option><option value="1015">Крумовград / Krumovgrad (България)</option><option value="84">Кубрат / Kubrat (България)</option><option value="85">Кулата / Kulata (България)</option><option value="86">Кърджали / Kardzhali (България)</option><option value="88">Кюстендил / Kyustendil (България)</option><option value="90">Лесидрен / Lesidren (България)</option><option value="91">Ловеч / Lovech (България)</option><option value="92">Лозенец / Lozenets (България)</option><option value="93">Лом / Lom (България)</option><option value="95">Луковит / Lukovit (България)</option><option value="1016">Любимец / Lyubimets (България)</option><option value="96">Лясковец / Lyaskovets (България)</option><option value="345">Малко Търново / Malko Tarnovo (България)</option><option value="98">Марикостиново / Marikostinovo (България)</option><option value="1010">Марица / Maritsa (България)</option><option value="778">Мокреш / Mokresh (България)</option><option value="1012">Момин проход / Momin prohod (България)</option><option value="755">Монтана / Montana (България)</option><option value="1281">Нареченски бани / Narechenski bani (България)</option><option value="105">Несебър / Nesebar (България)</option><option value="106">Нова Загора / Nova Zagora (България)</option><option value="107">Новачене / Novachene (България)</option><option value="103">Ново Кономлади / Novo Konomladi (България)</option><option value="110">Обзор / Obzor (България)</option><option value="111">Обнова / Obnova (България)</option><option value="113">Огняново / Ognyanovo (България)</option><option value="115">Омуртаг / Omurtag (България)</option><option value="1341">Пазарджик / Pazardzhik (България)</option><option value="1285">Пампорово / Pamporovo (България)</option><option value="121">Перник / Pernik (България)</option><option value="826">Перник Метал / Pernik Metal (България)</option><option value="124">Петрич / Petrich (България)</option><option value="757">Пещера / Peshtera (България)</option><option value="126">Пирдоп / Pirdop (България)</option><option value="127">Плевен / Pleven (България)</option><option value="128">Пловдив / Plovdiv (България)</option><option value="131">Поморие / Pomorie (България)</option><option value="132">Попово / Popovo (България)</option><option value="133">Правец / Pravets (България)</option><option value="136">Приморско / Primorsko (България)</option><option value="137">Равда / Ravda (България)</option><option value="138">Радомир / Radomir (България)</option><option value="140">Разград / Razgrad (България)</option><option value="141">Разлог / Razlog (България)</option><option value="829">Расово / Rasovo (България)</option><option value="142">Розино / Rozino (България)</option><option value="144">Русе / Ruse (България)</option><option value="146">Сандански / Sandanski (България)</option><option value="148">Свети Влас / Sveti Vlas (България)</option><option value="989">Свети Константин и Елена / Sveti Konstantin and Elena (България)</option><option value="880">Свиленград / Svilengrad (България)</option><option value="149">Свищов / Svishtov (България)</option><option value="150">Севлиево / Sevlievo (България)</option><option value="151">Силистра / Silistra (България)</option><option value="153">Синеморец / Sinemorets (България)</option><option value="155">Скравена / Skravena (България)</option><option value="156">Сливен / Sliven (България)</option><option value="157">Слънчев бряг / Slanchev bryag (България)</option><option value="1289">Смолян / Smolyan (България)</option><option value="158">Созопол / Sozopol (България)</option><option value="159">Сопот / Sopot (България)</option><option value="161">София / Sofia (България)</option><option value="847">Средец / Sredets (България)</option><option value="169">Ст. село / St. selo (България)</option><option value="170">Стара Загора / Stara Zagora (България)</option><option value="171">Старо село(Троян) / Staro selo(Troyan) (България)</option><option value="173">Стражица / Strazhitsa (България)</option><option value="174">Струмяни / Strumyani (България)</option><option value="891">Тополовград / Topolovgrad (България)</option><option value="177">Троян / Troyan (България)</option><option value="178">Трявна / Tryavna (България)</option><option value="985">Тутракан / Tutrakan (България)</option><option value="179">Търговище / Targovishte (България)</option><option value="1019">Харманли / Harmanli (България)</option><option value="181">Хасково / Haskovo (България)</option><option value="182">Хърсово / Harsovo (България)</option><option value="183">Царево / Tsarevo (България)</option><option value="184">Цървеняно / Tsarvenyano (България)</option><option value="1284">Чепеларе / Chepelare (България)</option><option value="188">Черноморец / Chernomorets (България)</option><option value="1039">Чирпан / Chirpan (България)</option><option value="192">Шабла / Shabla (България)</option><option value="193">Шумен / Shumen (България)</option><option value="196">Ябълково / Yabalkovo (България)</option><option value="789">Якимово / Yakimovo (България)</option><option value="756">Ямбол / Yambol (България)</option></optgroup><optgroup label="Великобритания"><option value="332">Лондон / London (Великобритания)</option></optgroup><optgroup label="Германия"><option value="835">Аахен / Aachen (Германия)</option><option value="216">Аугсбург / Augsburg (Германия)</option><option value="228">Берлин / Berlin (Германия)</option><option value="233">Бон / Bonn (Германия)</option><option value="240">Бремен / Bremen (Германия)</option><option value="257">Вюрцбург / Wurzburg (Германия)</option><option value="269">Дортмунд / Dortmund (Германия)</option><option value="271">Дрезден / Dresden (Германия)</option><option value="272">Дуисбург / Duisburg (Германия)</option><option value="277">Дюселдорф / Dusseldorf (Германия)</option><option value="290">Кайзерслаутерн / Kaiserslautern (Германия)</option><option value="292">Карлсруе / Karlsruhe (Германия)</option><option value="317">Лайпциг / Leipzig (Германия)</option><option value="341">Магдебург / Magdeburg (Германия)</option><option value="347">Манхайм / Mannheim (Германия)</option><option value="363">Мюнхен / Munchen (Германия)</option><option value="373">Нюрнберг / Nurnberg (Германия)</option><option value="386">Пасау / Passau (Германия)</option><option value="401">Регенсбург / Regensburg (Германия)</option><option value="408">Саарбрюкен / Saarbrucken (Германия)</option><option value="443">Улм / Ulm (Германия)</option><option value="451">Фрайбург / Freiburg (Германия)</option><option value="452">Франкфурт / Frankfurt (Германия)</option><option value="460">Хамбург / Hamburg (Германия)</option><option value="461">Хановер / Hannover (Германия)</option><option value="470">Щутгарт / Stuttgart (Германия)</option></optgroup><optgroup label="Гърция"><option value="1392">Агиос Николаос / Agios Nikolaos (Гърция)</option><option value="206">Амаляда / Amaliada (Гърция)</option><option value="209">Андравида / Andravida (Гърция)</option><option value="1149">Аргос / Argos (Гърция)</option><option value="1395">Арменистис / Armenistēs (Гърция)</option><option value="1410">Арта / Arta (Гърция)</option><option value="215">Атина / Athens (Гърция)</option><option value="1384">Афитос / Afitos (Гърция)</option><option value="1412">Варда / Varda (Гърция)</option><option value="1407">Верия / Veria (Гърция)</option><option value="256">Волос / Volos (Гърция)</option><option value="1394">Вурвуру / Vourvourou (Гърция)</option><option value="260">Гастуни / Gastuni (Гърция)</option><option value="1350">Драма / Drama (Гърция)</option><option value="1150">Егио / Aigio (Гърция)</option><option value="1406">Ираклио / Heraklion (Гърция)</option><option value="1403">Йерисос / Ierissos (Гърция)</option><option value="1409">Йоанина / Ionnina (Гърция)</option><option value="1351">Кавала / Kavala (Гърция)</option><option value="291">Каламата / Kalamata (Гърция)</option><option value="1400">Каламици / Kalamitsi (Гърция)</option><option value="1385">Калитея / Kalithea (Гърция)</option><option value="1389">Касандрия  / Kasandria (Гърция)</option><option value="1247">Катерини / Katerini (Гърция)</option><option value="1411">Като Ачая / Kato Ahaya (Гърция)</option><option value="300">Килини / Kilini (Гърция)</option><option value="1408">Козани / Kosani (Гърция)</option><option value="307">Коринт / Korinth (Гърция)</option><option value="318">Ламия / Lamia (Гърция)</option><option value="319">Лариса / Larissa (Гърция)</option><option value="1153">Мегалополи / Megalopoli (Гърция)</option><option value="1152">Нафплио / Nafplio (Гърция)</option><option value="1381">Неа Каликратия / Nea Kalikratia (Гърция)</option><option value="1396">Неа Мармара / Nea Marmaras (Гърция)</option><option value="1382">Неа Мудания / Nea Moudania (Гърция)</option><option value="1391">Никити / Nikiti (Гърция)</option><option value="1393">Орма Панагия / Ormos Panagias (Гърция)</option><option value="1388">Палюри / Paliouri (Гърция)</option><option value="387">Патра / Patra (Гърция)</option><option value="1387">Пефкохори / Pefkochori (Гърция)</option><option value="393">Пиргос / Pirgos (Гърция)</option><option value="394">Пирея кей 3 / Piraeus Port 3 (Гърция)</option><option value="395">Пирея кей 8 / Piraeus Port 8 (Гърция)</option><option value="1386">Полихроно  / Polichrono (Гърция)</option><option value="1399">Сарти / Sarty (Гърция)</option><option value="417">Серес / Serres (Гърция)</option><option value="1398">Сикия / Sikiya (Гърция)</option><option value="424">Солун Mакедония / Thessaloniki Macedonia (Гърция)</option><option value="1380">Солун АГ Халкидики / Thessaloniki Halkidiki Bus Station (Гърция)</option><option value="423">Солун ЖП гара / Thessaloniki Railway Station (Гърция)</option><option value="1360">Схиматари / Schimatari (Гърция)</option><option value="1397">Торони / Toroni (Гърция)</option><option value="1402">Трипити / Tripiti (Гърция)</option><option value="1151">Триполи / Tripoli (Гърция)</option><option value="1401">Урануполи / Uranopolis (Гърция)</option><option value="1405">Ханиоти / Hanioti (Гърция)</option><option value="1241">Янина / Ioannina (Гърция)</option></optgroup><optgroup label="Испания"><option value="203">Аликанте / Alicante (Испания)</option><option value="204">Алмерия / Almeria (Испания)</option><option value="205">Алмонте / Almonte (Испания)</option><option value="213">Аранда де Дуеро / Aranda de Duero (Испания)</option><option value="224">Барселона / Barcelona (Испания)</option><option value="247">Бургос / Burgos (Испания)</option><option value="249">Валенсия / Valencia (Испания)</option><option value="250">Валядолид / Valladolid (Испания)</option><option value="255">Витория Гастейз / Vitoria Gasteiz (Испания)</option><option value="258">Гандия / Gandia (Испания)</option><option value="293">Картая / Cartaya (Испания)</option><option value="320">Лепе / Lepe (Испания)</option><option value="342">Мадрид / Madrid (Испания)</option><option value="344">Малага / Malaga (Испания)</option><option value="361">Мурсия / Murcia (Испания)</option><option value="382">Палос де ла Фронтера / Palos de la Frontera (Испания)</option><option value="383">Памплона / Pamplona (Испания)</option><option value="388">Пеняфиел / Penafiel (Испания)</option><option value="410">Сан Себастиян / San Sebastian (Испания)</option><option value="412">Сарагоса / Zaragoza (Испания)</option><option value="413">Севиля / Sevilla (Испания)</option><option value="414">Сеговия / Segovia (Испания)</option><option value="464">Хуелва / Huelva (Испания)</option></optgroup><optgroup label="Италия"><option value="253">Верона / Verona (Италия)</option><option value="262">Генуа / Genova (Италия)</option><option value="1214">Местре / Mestre (Италия)</option><option value="355">Милано / Milan (Италия)</option><option value="435">Торино / Torino (Италия)</option></optgroup><optgroup label="Нидерландия"><option value="199">Айндховен / Eindhoven (Нидерландия)</option><option value="207">Амстердам / Amsterdam (Нидерландия)</option><option value="239">Бреда / Breda (Нидерландия)</option><option value="1143">Маастрихт / Maastricht (Нидерландия)</option><option value="407">Ротердам / Rotterdam (Нидерландия)</option><option value="455">Хага / Den Haag (Нидерландия)</option></optgroup><optgroup label="Румъния"><option value="992">Букурещ / Bucharest (Румъния)</option><option value="1238">Букурещ Летище "Анри Коанда" / Bucharest Otopeni International Airport (Румъния)</option></optgroup><optgroup label="Словакия"><option value="237">Братислава / Bratislava (Словакия)</option></optgroup><optgroup label="Словения"><option value="337">Любляна / Ljubljana AP (Словения)</option></optgroup><optgroup label="Франция"><option value="1023">Авиньон / Avignon (Франция)</option><option value="210">Анже / Angers (Франция)</option><option value="1170">Безие  / Beziers  (Франция)</option><option value="234">Бордо / Bordeaux (Франция)</option><option value="302">Клермон Феран / Clermont Ferrand (Франция)</option><option value="324">Лил / Lille (Франция)</option><option value="329">Лион / Lyon (Франция)</option><option value="350">Марсилия / Marseille (Франция)</option><option value="354">Метц / Metz (Франция)</option><option value="359">Монпелие / Montpellier (Франция)</option><option value="365">Нант / Nantes (Франция)</option><option value="366">Нарбон / Narbonne (Франция)</option><option value="369">Ним / Nimes (Франция)</option><option value="370">Ница / Nice (Франция)</option><option value="379">Орлеан / Orleans (Франция)</option><option value="384">Париж / Paris (Франция)</option><option value="402">Реймс / Reims (Франция)</option><option value="403">Рен / Rennes (Франция)</option><option value="416">Сент Етиен / Saint Etienne (Франция)</option><option value="427">Страсбург / Strasbourg (Франция)</option><option value="440">Тулуза / Toulouse (Франция)</option><option value="441">Тур / Tours (Франция)</option><option value="467">Шамбери / Chambery (Франция)</option></optgroup><optgroup label="Хърватия"><option value="282">Загреб / Zagreb (Хърватия)</option></optgroup><optgroup label="Чехия"><option value="248">Бърно / Brno (Чехия)</option><option value="397">Прага / Prague (Чехия)</option></optgroup><optgroup label="Швейцария"><option value="221">Базел / Basel (Швейцария)</option><option value="465">Цюрих / Zurich (Швейцария)</option></optgroup>
+										</select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="select2-data-1-6h59" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-from-container" aria-controls="select2-from-container"><span class="select2-selection__rendered" id="select2-from-container" role="textbox" aria-readonly="true" title="Тръгване от"><span class="select2-selection__placeholder">Тръгване от</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </div>
+                                    <div class="select-to-wrapper select-wrapper-icon">
+                                        <span class="select-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-crosshairs"></i>
+                                        </span>
+                                        <select class="start-to form-control select2-hidden-accessible" name="to" id="to" required="" data-select2-id="select2-data-to" tabindex="-1" aria-hidden="true">
+                                            <option data-select2-id="select2-data-4-rv78"></option>
+                                            <optgroup label="Австрия"><option value="254">Виена / Vienna (Австрия)</option><option value="283">Залцбург / Salzburg (Австрия)</option><option value="327">Линц / Linz (Австрия)</option></optgroup><optgroup label="Белгия"><option value="212">Антверпен / Antwerpen (Белгия)</option><option value="243">Брюксел / Brussels (Белгия)</option></optgroup><optgroup label="България"><option value="3">Айтос / Aytos (България)</option><option value="4">Албена / Albena (България)</option><option value="6">Антоново / Antonovo (България)</option><option value="7">Априлци / Apriltsi (България)</option><option value="9">Ахелой / Aheloy (България)</option><option value="10">Ахтопол / Ahtopol (България)</option><option value="12">Балчик / Balchik (България)</option><option value="13">Банско / Bansko (България)</option><option value="15">Благоевград / Blagoevgrad (България)</option><option value="19">Борима / Borima (България)</option><option value="20">Ботевград / Botevgrad (България)</option><option value="23">Бургас / Burgas (България)</option><option value="28">Вакарел / Vakarel (България)</option><option value="29">Варна / Varna (България)</option><option value="30">Велико Търново / Veliko Tarnovo (България)</option><option value="31">Велчево / Velchevo (България)</option><option value="748">Враня / Vranya (България)</option><option value="764">Враца / Vratsa (България)</option><option value="765">Вълчедръм / Valchedram (България)</option><option value="38">Габрово / Gabrovo (България)</option><option value="984">Генерал Тошево / General Toshevo (България)</option><option value="42">Гоце Делчев / Gotse Delchev (България)</option><option value="47">Делян / Delyan (България)</option><option value="991">Джебел / Dzhebel (България)</option><option value="48">Димитровград / Dimitrovgrad (България)</option><option value="49">Добринище / Dobrinishte (България)</option><option value="50">Добрич / Dobrich (България)</option><option value="52">Долна баня / Dolna banya (България)</option><option value="53">Долна Диканя / Dolna Dikanya (България)</option><option value="57">Драгомирово / Dragomirovo (България)</option><option value="58">Дрен / Dren (България)</option><option value="59">Дулово / Dulovo (България)</option><option value="60">Дупница / Dupnitsa (България)</option><option value="870">Елхово / Elhovo (България)</option><option value="988">Златни пясъци / Zlatni pyasatsi (България)</option><option value="66">Извор / Izvor (България)</option><option value="67">Исперих / Isperih (България)</option><option value="68">Ихтиман / Ihtiman (България)</option><option value="70">Каварна / Kavarna (България)</option><option value="71">Казанлък / Kazanlak (България)</option><option value="72">Калофер / Kalofer (България)</option><option value="73">Капатово / Kapatovo (България)</option><option value="74">Карлово / Karlovo (България)</option><option value="75">Карнобат / Karnobat (България)</option><option value="76">Катунци / Katuntsi (България)</option><option value="78">Китен / Kiten (България)</option><option value="81">Коняво / Konyavo (България)</option><option value="820">Костенец / Kostenets (България)</option><option value="907">Котел / Kotel (България)</option><option value="987">Кранево / Kranevo (България)</option><option value="82">Кресна / Kresna (България)</option><option value="83">Кромидово / Kromidovo (България)</option><option value="1015">Крумовград / Krumovgrad (България)</option><option value="84">Кубрат / Kubrat (България)</option><option value="85">Кулата / Kulata (България)</option><option value="86">Кърджали / Kardzhali (България)</option><option value="88">Кюстендил / Kyustendil (България)</option><option value="90">Лесидрен / Lesidren (България)</option><option value="91">Ловеч / Lovech (България)</option><option value="92">Лозенец / Lozenets (България)</option><option value="93">Лом / Lom (България)</option><option value="95">Луковит / Lukovit (България)</option><option value="1016">Любимец / Lyubimets (България)</option><option value="96">Лясковец / Lyaskovets (България)</option><option value="345">Малко Търново / Malko Tarnovo (България)</option><option value="98">Марикостиново / Marikostinovo (България)</option><option value="1010">Марица / Maritsa (България)</option><option value="778">Мокреш / Mokresh (България)</option><option value="1012">Момин проход / Momin prohod (България)</option><option value="755">Монтана / Montana (България)</option><option value="1281">Нареченски бани / Narechenski bani (България)</option><option value="105">Несебър / Nesebar (България)</option><option value="106">Нова Загора / Nova Zagora (България)</option><option value="107">Новачене / Novachene (България)</option><option value="103">Ново Кономлади / Novo Konomladi (България)</option><option value="110">Обзор / Obzor (България)</option><option value="111">Обнова / Obnova (България)</option><option value="113">Огняново / Ognyanovo (България)</option><option value="115">Омуртаг / Omurtag (България)</option><option value="1341">Пазарджик / Pazardzhik (България)</option><option value="1285">Пампорово / Pamporovo (България)</option><option value="121">Перник / Pernik (България)</option><option value="826">Перник Метал / Pernik Metal (България)</option><option value="124">Петрич / Petrich (България)</option><option value="757">Пещера / Peshtera (България)</option><option value="126">Пирдоп / Pirdop (България)</option><option value="127">Плевен / Pleven (България)</option><option value="128">Пловдив / Plovdiv (България)</option><option value="131">Поморие / Pomorie (България)</option><option value="132">Попово / Popovo (България)</option><option value="133">Правец / Pravets (България)</option><option value="136">Приморско / Primorsko (България)</option><option value="137">Равда / Ravda (България)</option><option value="138">Радомир / Radomir (България)</option><option value="140">Разград / Razgrad (България)</option><option value="141">Разлог / Razlog (България)</option><option value="829">Расово / Rasovo (България)</option><option value="142">Розино / Rozino (България)</option><option value="144">Русе / Ruse (България)</option><option value="146">Сандански / Sandanski (България)</option><option value="148">Свети Влас / Sveti Vlas (България)</option><option value="989">Свети Константин и Елена / Sveti Konstantin and Elena (България)</option><option value="880">Свиленград / Svilengrad (България)</option><option value="149">Свищов / Svishtov (България)</option><option value="150">Севлиево / Sevlievo (България)</option><option value="151">Силистра / Silistra (България)</option><option value="153">Синеморец / Sinemorets (България)</option><option value="155">Скравена / Skravena (България)</option><option value="156">Сливен / Sliven (България)</option><option value="157">Слънчев бряг / Slanchev bryag (България)</option><option value="1289">Смолян / Smolyan (България)</option><option value="158">Созопол / Sozopol (България)</option><option value="159">Сопот / Sopot (България)</option><option value="161">София / Sofia (България)</option><option value="847">Средец / Sredets (България)</option><option value="169">Ст. село / St. selo (България)</option><option value="170">Стара Загора / Stara Zagora (България)</option><option value="171">Старо село(Троян) / Staro selo(Troyan) (България)</option><option value="173">Стражица / Strazhitsa (България)</option><option value="174">Струмяни / Strumyani (България)</option><option value="891">Тополовград / Topolovgrad (България)</option><option value="177">Троян / Troyan (България)</option><option value="178">Трявна / Tryavna (България)</option><option value="985">Тутракан / Tutrakan (България)</option><option value="179">Търговище / Targovishte (България)</option><option value="1019">Харманли / Harmanli (България)</option><option value="181">Хасково / Haskovo (България)</option><option value="182">Хърсово / Harsovo (България)</option><option value="183">Царево / Tsarevo (България)</option><option value="184">Цървеняно / Tsarvenyano (България)</option><option value="1284">Чепеларе / Chepelare (България)</option><option value="188">Черноморец / Chernomorets (България)</option><option value="1039">Чирпан / Chirpan (България)</option><option value="192">Шабла / Shabla (България)</option><option value="193">Шумен / Shumen (България)</option><option value="196">Ябълково / Yabalkovo (България)</option><option value="789">Якимово / Yakimovo (България)</option><option value="756">Ямбол / Yambol (България)</option></optgroup><optgroup label="Великобритания"><option value="332">Лондон / London (Великобритания)</option></optgroup><optgroup label="Германия"><option value="835">Аахен / Aachen (Германия)</option><option value="216">Аугсбург / Augsburg (Германия)</option><option value="228">Берлин / Berlin (Германия)</option><option value="233">Бон / Bonn (Германия)</option><option value="240">Бремен / Bremen (Германия)</option><option value="257">Вюрцбург / Wurzburg (Германия)</option><option value="269">Дортмунд / Dortmund (Германия)</option><option value="271">Дрезден / Dresden (Германия)</option><option value="272">Дуисбург / Duisburg (Германия)</option><option value="277">Дюселдорф / Dusseldorf (Германия)</option><option value="290">Кайзерслаутерн / Kaiserslautern (Германия)</option><option value="292">Карлсруе / Karlsruhe (Германия)</option><option value="317">Лайпциг / Leipzig (Германия)</option><option value="341">Магдебург / Magdeburg (Германия)</option><option value="347">Манхайм / Mannheim (Германия)</option><option value="363">Мюнхен / Munchen (Германия)</option><option value="373">Нюрнберг / Nurnberg (Германия)</option><option value="386">Пасау / Passau (Германия)</option><option value="401">Регенсбург / Regensburg (Германия)</option><option value="408">Саарбрюкен / Saarbrucken (Германия)</option><option value="443">Улм / Ulm (Германия)</option><option value="451">Фрайбург / Freiburg (Германия)</option><option value="452">Франкфурт / Frankfurt (Германия)</option><option value="460">Хамбург / Hamburg (Германия)</option><option value="461">Хановер / Hannover (Германия)</option><option value="470">Щутгарт / Stuttgart (Германия)</option></optgroup><optgroup label="Гърция"><option value="1392">Агиос Николаос / Agios Nikolaos (Гърция)</option><option value="206">Амаляда / Amaliada (Гърция)</option><option value="209">Андравида / Andravida (Гърция)</option><option value="1149">Аргос / Argos (Гърция)</option><option value="1395">Арменистис / Armenistēs (Гърция)</option><option value="1410">Арта / Arta (Гърция)</option><option value="215">Атина / Athens (Гърция)</option><option value="1384">Афитос / Afitos (Гърция)</option><option value="1412">Варда / Varda (Гърция)</option><option value="1407">Верия / Veria (Гърция)</option><option value="256">Волос / Volos (Гърция)</option><option value="1394">Вурвуру / Vourvourou (Гърция)</option><option value="260">Гастуни / Gastuni (Гърция)</option><option value="1350">Драма / Drama (Гърция)</option><option value="1150">Егио / Aigio (Гърция)</option><option value="1406">Ираклио / Heraklion (Гърция)</option><option value="1403">Йерисос / Ierissos (Гърция)</option><option value="1409">Йоанина / Ionnina (Гърция)</option><option value="1351">Кавала / Kavala (Гърция)</option><option value="291">Каламата / Kalamata (Гърция)</option><option value="1400">Каламици / Kalamitsi (Гърция)</option><option value="1385">Калитея / Kalithea (Гърция)</option><option value="1389">Касандрия  / Kasandria (Гърция)</option><option value="1247">Катерини / Katerini (Гърция)</option><option value="1411">Като Ачая / Kato Ahaya (Гърция)</option><option value="300">Килини / Kilini (Гърция)</option><option value="1408">Козани / Kosani (Гърция)</option><option value="307">Коринт / Korinth (Гърция)</option><option value="318">Ламия / Lamia (Гърция)</option><option value="319">Лариса / Larissa (Гърция)</option><option value="1153">Мегалополи / Megalopoli (Гърция)</option><option value="1152">Нафплио / Nafplio (Гърция)</option><option value="1381">Неа Каликратия / Nea Kalikratia (Гърция)</option><option value="1396">Неа Мармара / Nea Marmaras (Гърция)</option><option value="1382">Неа Мудания / Nea Moudania (Гърция)</option><option value="1391">Никити / Nikiti (Гърция)</option><option value="1393">Орма Панагия / Ormos Panagias (Гърция)</option><option value="1388">Палюри / Paliouri (Гърция)</option><option value="387">Патра / Patra (Гърция)</option><option value="1387">Пефкохори / Pefkochori (Гърция)</option><option value="393">Пиргос / Pirgos (Гърция)</option><option value="394">Пирея кей 3 / Piraeus Port 3 (Гърция)</option><option value="395">Пирея кей 8 / Piraeus Port 8 (Гърция)</option><option value="1386">Полихроно  / Polichrono (Гърция)</option><option value="1399">Сарти / Sarty (Гърция)</option><option value="417">Серес / Serres (Гърция)</option><option value="1398">Сикия / Sikiya (Гърция)</option><option value="424">Солун Mакедония / Thessaloniki Macedonia (Гърция)</option><option value="1380">Солун АГ Халкидики / Thessaloniki Halkidiki Bus Station (Гърция)</option><option value="423">Солун ЖП гара / Thessaloniki Railway Station (Гърция)</option><option value="1360">Схиматари / Schimatari (Гърция)</option><option value="1397">Торони / Toroni (Гърция)</option><option value="1402">Трипити / Tripiti (Гърция)</option><option value="1151">Триполи / Tripoli (Гърция)</option><option value="1401">Урануполи / Uranopolis (Гърция)</option><option value="1405">Ханиоти / Hanioti (Гърция)</option><option value="1241">Янина / Ioannina (Гърция)</option></optgroup><optgroup label="Испания"><option value="203">Аликанте / Alicante (Испания)</option><option value="204">Алмерия / Almeria (Испания)</option><option value="205">Алмонте / Almonte (Испания)</option><option value="213">Аранда де Дуеро / Aranda de Duero (Испания)</option><option value="224">Барселона / Barcelona (Испания)</option><option value="247">Бургос / Burgos (Испания)</option><option value="249">Валенсия / Valencia (Испания)</option><option value="250">Валядолид / Valladolid (Испания)</option><option value="255">Витория Гастейз / Vitoria Gasteiz (Испания)</option><option value="258">Гандия / Gandia (Испания)</option><option value="293">Картая / Cartaya (Испания)</option><option value="320">Лепе / Lepe (Испания)</option><option value="342">Мадрид / Madrid (Испания)</option><option value="344">Малага / Malaga (Испания)</option><option value="361">Мурсия / Murcia (Испания)</option><option value="382">Палос де ла Фронтера / Palos de la Frontera (Испания)</option><option value="383">Памплона / Pamplona (Испания)</option><option value="388">Пеняфиел / Penafiel (Испания)</option><option value="410">Сан Себастиян / San Sebastian (Испания)</option><option value="412">Сарагоса / Zaragoza (Испания)</option><option value="413">Севиля / Sevilla (Испания)</option><option value="414">Сеговия / Segovia (Испания)</option><option value="464">Хуелва / Huelva (Испания)</option></optgroup><optgroup label="Италия"><option value="253">Верона / Verona (Италия)</option><option value="262">Генуа / Genova (Италия)</option><option value="1214">Местре / Mestre (Италия)</option><option value="355">Милано / Milan (Италия)</option><option value="435">Торино / Torino (Италия)</option></optgroup><optgroup label="Нидерландия"><option value="199">Айндховен / Eindhoven (Нидерландия)</option><option value="207">Амстердам / Amsterdam (Нидерландия)</option><option value="239">Бреда / Breda (Нидерландия)</option><option value="1143">Маастрихт / Maastricht (Нидерландия)</option><option value="407">Ротердам / Rotterdam (Нидерландия)</option><option value="455">Хага / Den Haag (Нидерландия)</option></optgroup><optgroup label="Румъния"><option value="992">Букурещ / Bucharest (Румъния)</option><option value="1238">Букурещ Летище "Анри Коанда" / Bucharest Otopeni International Airport (Румъния)</option></optgroup><optgroup label="Словакия"><option value="237">Братислава / Bratislava (Словакия)</option></optgroup><optgroup label="Словения"><option value="337">Любляна / Ljubljana AP (Словения)</option></optgroup><optgroup label="Франция"><option value="1023">Авиньон / Avignon (Франция)</option><option value="210">Анже / Angers (Франция)</option><option value="1170">Безие  / Beziers  (Франция)</option><option value="234">Бордо / Bordeaux (Франция)</option><option value="302">Клермон Феран / Clermont Ferrand (Франция)</option><option value="324">Лил / Lille (Франция)</option><option value="329">Лион / Lyon (Франция)</option><option value="350">Марсилия / Marseille (Франция)</option><option value="354">Метц / Metz (Франция)</option><option value="359">Монпелие / Montpellier (Франция)</option><option value="365">Нант / Nantes (Франция)</option><option value="366">Нарбон / Narbonne (Франция)</option><option value="369">Ним / Nimes (Франция)</option><option value="370">Ница / Nice (Франция)</option><option value="379">Орлеан / Orleans (Франция)</option><option value="384">Париж / Paris (Франция)</option><option value="402">Реймс / Reims (Франция)</option><option value="403">Рен / Rennes (Франция)</option><option value="416">Сент Етиен / Saint Etienne (Франция)</option><option value="427">Страсбург / Strasbourg (Франция)</option><option value="440">Тулуза / Toulouse (Франция)</option><option value="441">Тур / Tours (Франция)</option><option value="467">Шамбери / Chambery (Франция)</option></optgroup><optgroup label="Хърватия"><option value="282">Загреб / Zagreb (Хърватия)</option></optgroup><optgroup label="Чехия"><option value="248">Бърно / Brno (Чехия)</option><option value="397">Прага / Prague (Чехия)</option></optgroup><optgroup label="Швейцария"><option value="221">Базел / Basel (Швейцария)</option><option value="465">Цюрих / Zurich (Швейцария)</option></optgroup>
+                                        </select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="select2-data-3-4hqx" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-to-container" aria-controls="select2-to-container"><span class="select2-selection__rendered" id="select2-to-container" role="textbox" aria-readonly="true" title="До"><span class="select2-selection__placeholder">До</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </div>
+                                </div>
+                                <div class="search-date d-flex align-items-center">
+                                   <div class="search-date-item">
+                                        <span class="select-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-calendar-check"></i>
+                                        </span>
+                                        <input type="text" class="form-control datetimepicker-input" autocomplete="false" id="dateStart" name="sdate" data-toggle="datetimepicker" data-target="#dateStart" required="">
+    
+                                   </div>
+                                   <div class="search-date-item col-back">
+                                        <span class="select-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-calendar-check"></i>
+                                        </span>
+                                        <input type="text" class="form-control datetimepicker-input" autocomplete="false" id="dateBack" name="rdate" data-toggle="datetimepicker" data-target="#dateBack">
+    
+                                    </div>
+                                </div>
+                                <div class="search-form-people">
+                                    <div class="dropdown dropdown-people">
+                                        <button class="btn  dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                            
+                                            <span class="select-icon d-flex align-items-center justify-content-center">
+                                                <i class="las la-ticket-alt"></i> 
+                                            </span>
+                                            
+                                            <span class="passagers-number-counter"></span> Билет/и
+                                        </button>
+                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                            <div class="dropdown-box-spinner">
+                                                <label for="adults_MP_cBdLN29i2" class="custom-label">Пътници</label>
+                                                <input type="number" id="adults" name="adults" class="spinner spinner-calc" value="1" min="1" max="10" step="1" style="display: none;"><div class="input-group  "><div class="input-group-prepend"><button style="min-width: 28px" class="btn btn-decrement btn-spinner btn-minus" type="button"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-minus" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" stroke="#010101" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><line x1="5" y1="12" x2="19" y2="12"></line></svg></button></div><input type="text" inputmode="decimal" style="text-align: center" class="form-control spinner spinner-calc" placeholder="" id="adults_MP_cBdLN29i2"><div class="input-group-append"><button style="min-width: 28px" class="btn btn-increment btn-spinner btn-plus" type="button"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-plus" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" stroke="#010101" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button></div></div>
+                                            </div>
+                                        </div>
+                                      </div>
+                                </div>
+                                <div class="button-wrapper">
+                                    <button type="submit" class="btn btn-success"><i class="las la-search"></i> Намери</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+					</form>
+                </div>
+                
+            </div>
+        </div>
+       
+    </section>
+    <section id="extras">
+        <div class="container">
+            <div class="extras-list d-flex align-items-center flex-wrap">
+                <div class="extras-item d-flex align-items-center aos-init" data-aos="fade-up" data-aos-delay="0">
+                    <div class="extras-item-icon">
+                        <img src="https://union-ivkoni.com/images/extra1.svg" class="img-fluid" alt="">
+                    </div>
+                    <div class="extras-item-text">
+                        Автобусни билети
+                    </div>
+                </div>
+                <div class="extras-item d-flex align-items-center aos-init" data-aos="fade-up" data-aos-delay="50">
+                    <div class="extras-item-icon">
+                        <img src="https://union-ivkoni.com/images/extra2.svg" class="img-fluid" alt="">
+                    </div>
+                    <div class="extras-item-text">
+                        Самолетни билети
+                    </div>
+                </div>
+                <div class="extras-item d-flex align-items-center aos-init" data-aos="fade-up" data-aos-delay="100">
+                    <div class="extras-item-icon">
+                        <img src="https://union-ivkoni.com/images/extra3.svg" class="img-fluid" alt="">
+                    </div>
+                    <div class="extras-item-text">
+                        Парични преводи
+                    </div>
+                </div>
+                <div class="extras-item d-flex align-items-center aos-init" data-aos="fade-up" data-aos-delay="150">
+                    <div class="extras-item-icon">
+                        <img src="https://union-ivkoni.com/images/extra4.svg" class="img-fluid" alt="">
+                    </div>
+                    <div class="extras-item-text">
+                        Колетни <br> пратки
+                    </div>
+                </div>
+                <div class="extras-item d-flex align-items-center aos-init" data-aos="fade-up" data-aos-delay="200">
+                    <div class="extras-item-icon">
+                        <img src="https://union-ivkoni.com/images/extra5.svg" class="img-fluid" alt="">
+                    </div>
+                    <div class="extras-item-text">
+                        Екскурзии
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="news" class="section-styles">
+        <div class="container">
+            <h2 class="section-title text-center">Последни новини</h2>
+            <div class="news-list d-flex align-items-stretch flex-wrap">
+                <div class="news-item aos-init" data-aos="fade-up" data-aos-delay="0">
+                    <span class="news-date">10-11-2026</span>
+                    <h4 class="news-title">Тежък пътен инцидент затвори АМ Тракия. Възможни са отклонения от разписанието на автобусите</h4>
+                    <div class="news-text">Уважаеми пътници, тежък пътен инцидент затвори автомагистрала „Тракия“ двупосочно.</div>
+                    <a href="https://union-ivkoni.com/bg/news-55" class="news-item-link">Прочети повече</a>
+                </div><div class="news-item aos-init" data-aos="fade-up" data-aos-delay="0">
+                    <span class="news-date">13-05-2026</span>
+                    <h4 class="news-title">Изявление на „Груп Плюс“ ООД във връзка с настъпилото тежко пътно-транспортно произшествие между автобус на компанията и тежкотоварен автомобил</h4>
+                    <div class="news-text">Обръщаме се към всички наши пътници, техните семейства, служителите на компанията,</div>
+                    <a href="https://union-ivkoni.com/bg/news-54" class="news-item-link">Прочети повече</a>
+                </div><div class="news-item aos-init" data-aos="fade-up" data-aos-delay="0">
+                    <span class="news-date">07-04-2026</span>
+                    <h4 class="news-title">Нова редовна автобусна линия София - Лом</h4>
+                    <div class="news-text">Нова редовна автобусна линия София - Лом
+Уважаеми пътници, от 7-ми април 2026 г. Ivkoni Group</div>
+                    <a href="https://union-ivkoni.com/bg/news-53" class="news-item-link">Прочети повече</a>
+                </div><div class="news-item aos-init" data-aos="fade-up" data-aos-delay="0">
+                    <span class="news-date">23-03-2026</span>
+                    <h4 class="news-title">Промени в Общите условия за пътуване в страната</h4>
+                    <div class="news-text">Уважаеми пътници, считано от 01.04.2026 г., се въвеждат промени в Общите условия за пътуване</div>
+                    <a href="https://union-ivkoni.com/bg/news-52" class="news-item-link">Прочети повече</a>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="https://union-ivkoni.com/bg/news" class="btn btn-primary btn-big">Всички новини</a>
+            </div>
+        </div>
+    </section><section id="uniholidays">
+        <div class="container">
+            <div class="reservation-box">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <h6 class="uppercase-title">За въпроси и информация, свързани с Вашето пътуване</h6>
+                        <div class="link-phones ">
+                            <a href="tel:+35929890000" class="dark-blue"> + 359 2 989 0000</a>
+                        </div>
+                        <h6 class="uppercase-title">Център за обслужване на клиенти за пътувания в България</h6>
+                        <div class="link-phones ">
+                            <a href="tel:+359889490000" class="dark-blue"> +359 88 949 0000</a>
+                        </div>
+						<div class="white-box-text">
+							<a href="mailto:support.bg@union-ivkoni.com">
+							   <span class="medium">support.bg@union-ivkoni.com</span> 
+							</a>
+						</div>
+                        <h6 class="uppercase-title">Център за обслужване на клиенти по международни линии (06:00-22:00)</h6>
+                        <div class="link-phones ">
+                            <a href="tel:+359889590000" class="dark-blue"> +359 88 959 0000</a>
+                        </div>
+                        <div class="white-box-text">
+							<a href="mailto:support.eu@union-ivkoni.com">
+							   <span class="medium">support.eu@union-ivkoni.com</span> 
+							</a>
+						</div>
+						<h6 class="uppercase-title">За административен контакт</h6>
+                        <div class="white-box-text">
+							<a href="mailto:office@union-ivkoni.com">
+							   <span class="medium">office@union-ivkoni.com</span> 
+							</a>
+						</div>
+						<div class="text-info">* на цената на един градски разговор</div>
+                        
+						<div class="link-list d-flex flex-wrap">
+                            <a href="https://union-ivkoni.com/bg/contacts" class="d-flex align-items-center">
+                                <span class="link-list-icon"><i class="las la-flag"></i></span>
+                                <span class="link-list-text">Офиси на Union Ivkoni</span>
+                                <span class="link-list-arrow"><i class="las la-angle-right"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="holidays-boxes">
+                <div class="row">
+                    <div class="col-lg-5">
+                        <a href="https://union-ivkoni.com/bg/services-9" class="holiday-box-big holiday-box" target="_blank">
+                            <div class="holiday-image" style="background: url(https://union-ivkoni.com/images/main-holiday.jpg) no-repeat center center; 
+                            -webkit-background-size: cover;
+                            -moz-background-size: cover;
+                            -o-background-size: cover;
+                            background-size: cover;"></div>
+                            <div class="holiday-box-caption">
+                                <h3 class="holiday-title">Клиентски карти</h3>
+                                <div class="btn btn-secondary btn-big">Научете повече</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="holiday-box-small holiday-box">
+									<a href="https://union-ivkoni.com/bg/destinations-11">
+                                    <div class="holiday-image" style="background: url(https://union-ivkoni.com/images/gabrovo.jpg) no-repeat center center; 
+                                    -webkit-background-size: cover;
+                                    -moz-background-size: cover;
+                                    -o-background-size: cover;
+                                    background-size: cover;"></div></a>
+                                    <div class="holiday-box-caption"><h3 class="holiday-title">Габрово</h3>
+                                        <div class="holiday-caption-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-building"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><div class="col-lg-6">
+                                <div class="holiday-box-small holiday-box">
+									<a href="https://union-ivkoni.com/bg/destinations-12">
+                                    <div class="holiday-image" style="background: url(https://union-ivkoni.com/images/veliko_tarnovo.jpg) no-repeat center center; 
+                                    -webkit-background-size: cover;
+                                    -moz-background-size: cover;
+                                    -o-background-size: cover;
+                                    background-size: cover;"></div></a>
+                                    <div class="holiday-box-caption"><h3 class="holiday-title">Велико Търново</h3>
+                                        <div class="holiday-caption-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-building"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><div class="col-lg-6">
+                                <div class="holiday-box-small holiday-box">
+									<a href="https://union-ivkoni.com/bg/destinations-10">
+                                    <div class="holiday-image" style="background: url(https://union-ivkoni.com/images/kazanlak.jpg) no-repeat center center; 
+                                    -webkit-background-size: cover;
+                                    -moz-background-size: cover;
+                                    -o-background-size: cover;
+                                    background-size: cover;"></div></a>
+                                    <div class="holiday-box-caption"><a href="https://union-ivkoni.com/bg/routes/search/161/71/07-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Пн.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/71/08-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Вт.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/71/09-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Ср.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/71/10-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Чт.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/71/11-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Пт.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/71/12-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Сб.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/71/06-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Нд.</span></a><h3 class="holiday-title">Казанлък</h3>
+                                        <div class="holiday-caption-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-building"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><div class="col-lg-6">
+                                <div class="holiday-box-small holiday-box">
+									<a href="https://union-ivkoni.com/bg/destinations-3">
+                                    <div class="holiday-image" style="background: url(https://union-ivkoni.com/images/varna.jpg) no-repeat center center; 
+                                    -webkit-background-size: cover;
+                                    -moz-background-size: cover;
+                                    -o-background-size: cover;
+                                    background-size: cover;"></div></a>
+                                    <div class="holiday-box-caption"><a href="https://union-ivkoni.com/bg/routes/search/161/29/07-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Пн.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/29/08-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Вт.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/29/09-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Ср.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/29/10-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Чт.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/29/11-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Пт.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/29/12-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Сб.</span></a><a href="https://union-ivkoni.com/bg/routes/search/161/29/06-12-2026"><span class="badge badge-secondary" style="margin-right: 5px;">Нд.</span></a><h3 class="holiday-title">Варна</h3>
+                                        <div class="holiday-caption-icon d-flex align-items-center justify-content-center">
+                                            <i class="las la-building"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="section-styles">
+        <div class="container">
+            <div class="section-subtitle text-center">Union Ivkoni</div>
+            <h2 class="section-title text-center">Услуги</h2>
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-text text-center">
+                        <p><span lang="BG">„Юнион Ивкони“ е повече от транспортна компания, която Ви предлага портфолио от услуги, което постоянно обогатява.</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="services-list d-flex align-items-stretch">
+            <a href="https://union-ivkoni.com/bg/service-94" class="services-item service-item-1">
+                <div class="service-item-header d-flex align-items-center">
+                    <div class="service-item-header-icon d-flex align-items-center justify-content-center">
+                        <i class="las la-bullhorn"></i>
+                    </div>
+                    <div>   
+                        <div class="service-item-small-title">Услуги</div>
+                        <h3 class="service-item-big-title">Автобуси под наем</h3>
+                    </div>
+                    
+                </div>
+                <div class="service-item-image">
+                    <img src="https://union-ivkoni.com/images/service-2.jpg" class="img-fluid" alt="">
+                </div>
+                <div class="service-item-bottom"></div>
+            </a><a href="https://union-ivkoni.com/bg/service-124" class="services-item service-item-1">
+                <div class="service-item-header d-flex align-items-center">
+                    <div class="service-item-header-icon d-flex align-items-center justify-content-center">
+                        <i class="las la-bullhorn"></i>
+                    </div>
+                    <div>   
+                        <div class="service-item-small-title">Услуги</div>
+                        <h3 class="service-item-big-title">Колетни пратки</h3>
+                    </div>
+                    
+                </div>
+                <div class="service-item-image">
+                    <img src="https://union-ivkoni.com/images/service-3.jpg" class="img-fluid" alt="">
+                </div>
+                <div class="service-item-bottom"></div>
+            </a>
+        </div>
+    </section>
+<footer id="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-xxl-2">
+                        <h5 class="footer-title">
+                            Навигация
+                        </h5>
+                        <div class="footer-links">
+                            <a href="https://union-ivkoni.com/bg/about-us">За нас</a>
+                            <a href="https://union-ivkoni.com/bg/news">Новини</a>
+                            <a href="https://union-ivkoni.com/bg/map">Маршрути</a>
+                            <a href="https://union-ivkoni.com/bg/services">Услуги</a>
+                            <a href="https://union-ivkoni.com/bg/contacts">Контакти</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-xxl-7">
+                        <h5 class="footer-title">
+                            Полезни връзки
+                        </h5>
+                        <div class="row row-small">
+                            <div class="col-lg-6">
+                                <div class="footer-links">
+                                    <a href="https://union-ivkoni.com/bg/quality-management">Политика по качеството и БДП</a>
+                                    <a href="https://union-ivkoni.com/bg/safety">Инструкции за безопасно пътуване</a>
+                                    <a href="https://union-ivkoni.com/bg/privacy-policy">Защита на лични данни GDPR</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="footer-links">
+                                    <a href="https://union-ivkoni.com/bg/gdpr">Политика по GDPR</a>
+                                    <a href="https://union-ivkoni.com/bg/terms-domestic">Общи условия за пътуване в страната</a>
+                                    <a href="https://union-ivkoni.com/bg/terms-international">Общи условия за пътуване извън страната</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <h5 class="footer-title">
+                            Абонамент за бюлетин
+                        </h5>
+                        <form action="">
+                            <div class="newsletter-box">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Моля, въведете своя e-mail" aria-label="Моля, въведете своя e-mail" aria-describedby="newsletter">
+                                    <button class="btn btn-secondary" type="button" id="newsletter">
+                                        <i class="las la-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/union.ivkoni/" target="_blank">Facebook</a>   |   <a href="https://www.instagram.com/unionivkoni/" target="_blank">Instagram</a>   |   <a href="https://www.linkedin.com/company/union-ivkoni-ltd/" target="_blank">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="copyright-wrapper d-flex align-items-center">
+                    <div class="footer-logo">
+                        <img src="https://union-ivkoni.com/images/logo-footer.png" class="img-fluid" alt="">
+                    </div>
+                    <div class="footer-copyright">
+                        © 2026 Union Ivkoni. Всички права запазени.   |   <a href="https://union-ivkoni.com/bg/cookies">Бисквитки</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://fastly.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://fastly.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://union-ivkoni.com/js/bootstrap-input-spinner.js"></script>
+    <script src="https://momentjs.com/downloads/moment-with-locales.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.0.0-alpha14/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js" integrity="sha512-T/tUfKSV1bihCnd+MxKD0Hm1uBBroVYBOYSk1knyvQ9VyZJpc/ALb4P0r6ubwVPSGB2GvjeoMAJJImBG12TiaQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	<script src="https://union-ivkoni.com/js/app.1.3.5.js?v=12"></script>
+	<script>
+        $('.custom-radio').click(function() {
+            $('.custom-radio[name=' + $(this).attr('name') + ']').parent().parent().removeClass('selected');
+            $(this).parent().parent().addClass('selected');
+        });
+
+        $(".start-from").select2({
+            placeholder: "Тръгване от",
+            width:'100%'
+        });
+        $(".start-to").select2({
+            placeholder: "До",
+            width:'100%'
+        });
+
+        $(".spinner").inputSpinner({
+            decrementButton: '<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-minus" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" stroke="#010101" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="5" y1="12" x2="19" y2="12" /></svg>', // button text
+            incrementButton: '<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-plus" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" stroke="#010101" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>', 
+
+            buttonsClass: "btn-spinner",
+            buttonsWidth: "28px",
+        
+        });
+    
+
+        $(".spinner-calc").on("change", function() {
+            $('#qty').val(this.value);
+            $('#total-passengers-count').html(this.value);
+        });
+
+        $('.spinner-calc').on('keyup change', function() {    
+            
+            count = 0;
+            $('.spinner-calc').each(function(){
+            count += parseInt(this.value);
+            })
+            $('.passagers-number-counter').text(count/2);
+        });
+
+        $('.custom-radio').click(function() {
+            if ($(this).attr('value') == 2) {
+                $('.col-back').show();
+                $('.search-date').addClass('double');
+                 
+            }else{
+                $('.col-back').hide();
+                $('.search-date').removeClass('double');
+            }
+        });
+            $('#dateStart').datetimepicker({
+                format: 'DD-MM-YYYY',
+				weekStart: 1,
+				minDate: new Date(),
+                useCurrent:false,
+                icons: {
+                    time: 'las la-clock',
+                    date: 'las la-calendar',
+                    up: 'las la-arrow-up',
+                    down: 'las la-arrow-down',
+                    previous: 'las la-arrow-left',
+                    next: 'las la-arrow-right',
+                    today: 'las la-calendar-check',
+                    clear: 'las la-trash',
+                    close: 'las la-times'
+                } ,
+                locale: 'bg'
+                
+            });
+            $('#dateBack').datetimepicker({
+                format: 'DD-MM-YYYY',
+				weekStart: 1,
+				minDate: new Date(),
+                useCurrent:false,
+				icons: {
+                    time: 'las la-clock',
+                    date: 'las la-calendar',
+                    up: 'las la-arrow-up',
+                    down: 'las la-arrow-down',
+                    previous: 'las la-arrow-left',
+                    next: 'las la-arrow-right',
+                    today: 'las la-calendar-check',
+                    clear: 'las la-trash',
+                    close: 'las la-times'
+                } ,
+                locale: 'bg',
+                useCurrent: false
+                
+            });
+
+            $("#dateStart").on("change.datetimepicker", function (e) {
+                $('#dateBack').datetimepicker('minDate', e.date);
+            });
+            $("#dateBack").on("change.datetimepicker", function (e) {
+                $('#dateStart').datetimepicker('maxDate', e.date);
+            });
+      
+        $(".dropdown-btn").click(function(e){
+                e.stopPropagation();
+            });
+
+            $(".dropdown-menu").click(function(e){
+                e.stopPropagation();
+            });
+            (function () {
+            var doc = document.documentElement;
+            var w = window;
+            var prevScroll = w.scrollY || doc.scrollTop;
+            var curScroll;
+            var direction = 0;
+            var prevDirection = 0;
+            var header = document.getElementById('header');
+            var checkScroll = function () {
+                /*
+                ** Find the direction of scroll
+                ** 0 - initial, 1 - up, 2 - down
+                */
+                curScroll = w.scrollY || doc.scrollTop;
+                if (curScroll > prevScroll) {
+                    //scrolled up
+                    direction = 2;
+                } else if (curScroll < prevScroll) {
+                    //scrolled down
+                    direction = 1;
+                }
+                if (direction !== prevDirection) {
+                    toggleHeader(direction, curScroll);
+                }
+                prevScroll = curScroll;
+            };
+            var toggleHeader = function (direction, curScroll) {
+                if (direction === 2 && curScroll > 52) {
+                    //replace 52 with the height of your header in px
+                    header.classList.add('hide');
+                    header.classList.remove('visible-menu');
+                    prevDirection = direction;
+                } else if (direction === 1) {
+                    header.classList.remove('hide');
+                    header.classList.remove('visible-menu');
+                    prevDirection = direction;
+                }
+            };
+            window.addEventListener('scroll', checkScroll);
+        })();
+
+
+  
+
+        $(".burger-menu").click(function () {
+            $("#header").toggleClass("visible-menu");
+        });
+        AOS.init();
+
+  
+        $(document).on('select2:open', () => {
+			document.querySelector('.select2-search__field').focus();
+		});
+        
+    </script>
+
+</body></html>
