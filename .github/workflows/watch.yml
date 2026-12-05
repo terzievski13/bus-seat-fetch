@@ -1,9 +1,11 @@
 name: Watch bus seats
 
+# GitHub's own 5-minute timer never fired for this repo, so instead each run
+# stays awake for ~5h40m and checks by itself, then starts the next run.
 on:
+  workflow_dispatch:         # "Run workflow" button - also used by the run to restart itself
   schedule:
-    - cron: "*/5 * * * *"   # GitHub wakes the script every 5 minutes (times are UTC)
-  workflow_dispatch:         # "Run workflow" button in the Actions tab = check right now
+    - cron: "17 * * * *"     # hourly backup, in case the chain ever breaks (times are UTC)
   push:
     paths:
       - "watcher.py"
@@ -11,31 +13,39 @@ on:
       - ".github/workflows/watch.yml"
 
 permissions:
-  contents: write            # so it can save state.json back into the repo
+  contents: write            # save state.json back into the repo
+  actions: write             # start the next run at the end
 
 concurrency:
-  group: watcher             # never run two checks at the same time
+  group: watcher             # only one watcher at a time; extra triggers wait in line
   cancel-in-progress: false
 
 jobs:
-  check:
+  watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350     # GitHub's hard limit is 360
     steps:
       - uses: actions/checkout@v5
-      - name: Check seats
+      - name: Check seats in a loop
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FORCE_CHECK: ${{ github.event_name != 'schedule' && '1' || '0' }}
-        run: |
-          set -o pipefail
-          python3 watcher.py 2>&1 | tee last_run.log
-      - name: Save state
-        if: always()
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "seat-watcher"
           git config user.email "actions@users.noreply.github.com"
-          git add state.json last_run.log 2>/dev/null || true
-          git commit -m "Update seat state" || exit 0
-          git pull --rebase -q && git push
+          end=$((SECONDS + 340*60))          # stay awake ~5h40m
+          while [ $SECONDS -lt $end ]; do
+            set +e
+            python3 watcher.py 2>&1 | tee last_run.log
+            code=${PIPESTATUS[0]}
+            set -e
+            git add state.json last_run.log 2>/dev/null || true
+            if git commit -q -m "Update seat state"; then
+              git pull --rebase -q && git push -q || echo "push failed, will retry next round"
+            fi
+            if [ "$code" = "3" ]; then echo "Bus has left - stopping for good."; exit 0; fi
+            sleep 300                          # wake up every 5 minutes; watcher.py decides whether to check
+          done
+          echo "Time's up for this run - starting the next one."
+          gh workflow run watch.yml --ref main

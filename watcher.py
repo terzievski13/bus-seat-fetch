@@ -126,7 +126,7 @@ def main():
     departure = datetime.fromisoformat(CONFIG["departure_datetime"]).replace(tzinfo=TZ)
     if now >= departure:
         print("The bus has already left - nothing to do. You can disable the workflow.")
-        return
+        return 3  # special exit code: tells the loop to stop for good
 
     state = load_state()
     last_seats = state.get("last_seats")
