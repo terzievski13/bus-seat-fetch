@@ -1,0 +1,8 @@
+{
+  "url": "https://union-ivkoni.com/bg/routes/search/38/161/06-12-2026",
+  "departure_time": "08:15",
+  "departure_datetime": "2026-12-06T08:15",
+  "notify_every": 5,
+  "fast_below": 10,
+  "slow_minutes": 15
+}
